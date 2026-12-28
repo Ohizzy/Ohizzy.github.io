@@ -1,11 +1,13 @@
 <details>
-<summary> My SWE Toolkit </summary>
+<summary><b>Python Toolkit</b></summary>
 
-# Python Reosurces
-## Useful notes
+<details>
+<summary>The Basics</summary>
+
+# Useful notes
 1. Dynamic Typing: Python is a dynamically typed language, meaning you don't need to declare a variable's data type. Python determines the type from the value assigned to the variable.
 
-## Common Data types
+# Common Data types
 1. type() Function: To see the type for a variable, you can use the type() function below:
 ```python
 greeting = 'Hello there!'
@@ -30,7 +32,7 @@ account_balance = 12
 print(isinstance(account_balance, (int, float))) # True
 ```
 
-## Working with Strings
+# Working with Strings
 1. Quotes Inside Strings: You can use the opposite quote type around a string to avoid escaping its quotation marks
 ```python
 msg = "It's a sunny day"
@@ -225,7 +227,7 @@ table = str.maketrans(lower_chars, upper_chars)
 print(table) # {97: 65, 98: 66, 99: 67}
 ```
 
-## Operators with Integers and Floats
+# Operators with Integers and Floats
 1. Modulo Operator (%): This returns the remainder when a number is divided by another number
 ```python
 int_1 = 56
@@ -292,7 +294,7 @@ print(result)  # 8
 print(pow(2, 3, 5)) # 3
 ```
 
-## Format Specifications and Formatting Numbers
+# Format Specifications and Formatting Numbers
 1. Format Specifications: An f-string lets you control how a number looks when displayed, without changing the original value, so you can keep using it in calculations.
  - The expression f"{value:.2f}" displays value with exactly two digits after the decimal point.
  - Inside the braces, each character has a specific role:
@@ -312,7 +314,7 @@ print(rounded_value) # 12.5
 print(formatted_value) # 12.50
 ```
 
-## Common Built-in Functions
+# Common Built-in Functions
 1. input() Function: This is used to prompt the user for some input:
 ```python
 name = input('What is your name?') # User types 'Kolade' and presses Enter
@@ -395,5 +397,5 @@ def greet():
 result = greet() # hello
 print(result) # None
 ```
-
+</details>
 </details>
