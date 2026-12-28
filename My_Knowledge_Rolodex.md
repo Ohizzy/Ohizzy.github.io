@@ -342,9 +342,12 @@ print(bool('Hello')) # True
 ```
 
 ## Working with Functions
-1. Functions: Functions are reusable pieces of code that run when you call them. To call a function, you need to reference the function name followed by a set of parentheses:
+1. Functions: Functions are reusable pieces of code that run when you call them. To call a function, you need to reference the function name followed by a set of parentheses.
+    - When builiding a skeleton function, use the 'pass' keyword to avoid Identation errors.
 ```python
 # Defining a function
+def test():
+    pass
 
 def get_sum(num_1, num_2):
     return num_1 + num_2
@@ -398,4 +401,59 @@ result = greet() # hello
 print(result) # None
 ```
 </details>
+
+<br>
+
+<details>
+<summary>Loops & Sequences</summary>
+ 
+ ## Enumerate and Zip functions
+ 1. Enumerate(): The enumerate() function returns an enumerate object that pairs each item in an iterable with a count. By default, the count starts at 0.
+    - This removes the need for manually creating and updating a count variable.
+    - The enumerate() function also accepts an optional start argument that specifies the starting value for the count. If this argument is omitted, then the count will begin at 0.
+ ``` python
+ # Old code
+languages = ['Spanish', 'English', 'Russian', 'Chinese']
+
+count = 0
+
+for language in languages:
+    print(f'Count {count} and language {language}')
+    count += 1
+
+ # New code
+languages = ['Spanish', 'English', 'Russian', 'Chinese']
+
+for count, language in enumerate(languages):
+    print(f'Count {count} and language {language}')
+# Count 0 and language Spanish
+# Count 1 and language English
+# Count 2 and language Russian
+# Count 3 and language Chinese
+```
+
+2. Zip(): Used to iterate over multiple iterables in parallel. Returns an iterator of tuples, each containing one element from each input iterable.
+``` python
+developers = ['Naomi', 'Dario', 'Jessica', 'Tom']
+ids = [1, 2, 3, 4]
+
+list(zip(developers, ids))
+# [('Naomi', 1), ('Dario', 2), ('Jessica', 3), ('Tom', 4)]
+
+for name, dev_id in zip(developers, ids):
+    print(f'Name: {name}')
+    print(f'ID: {dev_id}')
+# Name: Naomi
+# ID: 1
+# Name: Dario
+# ID: 2
+# Name: Jessica
+# ID: 3
+# Name: Tom
+# ID: 4
+```
+</details>
+
+<br>
+
 </details>
