@@ -407,7 +407,364 @@ print(result) # None
 <details>
 <summary>Loops & Sequences</summary>
  
- ## Enumerate and Zip functions
+ # General notes
+1. An iterable is an object that can be looped over one item at a time, such as a string, list, or tuple.
+
+2. Mutability
+    - Lists are mutable, meaning you can update any element in the list as long as you pass in a valid index number. To update lists at a particular index, you can assign a new value to that index.
+    - Tuples are immutable, meaning their element references cannot be replaced, added, or removed once created. If you try to update one of the items in the tuple, you will get a TypeError
+        *  A tuple can contain mutable objects, such as lists. Those objects can change while the tuple continues to refer to them.
+        ```python
+        greetings = (['hello'],)
+        original_list = greetings[0]
+        greetings[0].append('hi')
+        print(greetings) # (['hello', 'hi'],)
+        print(greetings[0] is original_list) # True
+        ```
+
+* When to use a Tuple vs a List?: If you need a dynamic collection of elements where you can add, remove, and update elements, then you should use a list. If you need a sequence whose element references stay fixed, you can use a tuple. Any mutable objects it contains can still change.
+
+3. Commonality between Lists and Tuples
+    1. index(): Used to find the first index where an element can be found in an iterable.
+        - If the element cannot be found using the index() method, then the result will be a ValueError.
+        - You can pass an optional start index to the index() method to specify where to start searching for the item in the iterable.
+        - You can also pass in an optional end index to the index() method to specify where to stop searching for the item in the iterable.        
+    ```python
+    # List usage of index 
+    programming_languages = ['Rust', 'Java', 'Python', 'C++']
+    programming_languages.index('Java') # 1
+
+    # Tuple usage of index
+    programming_languages = ('Rust', 'Java', 'Python', 'C++', 'Rust', 'Python')
+    programming_languages.index('Python', 3) # 5 - Usage of start index.
+    
+    programming_languages = ('Rust', 'Java', 'Python', 'C++', 'Rust', 'Python', 'JavaScript', 'Python')
+    programming_languages.index('Python', 2, 5) # 2 - Usage of end index.
+    ```
+
+    2. sorted(): Used to sort the elements in any iterable and return a new sorted list.
+        ```python
+        numbers = [19, 2, 35, 1, 67, 41]
+        sorted_numbers = sorted(numbers)
+
+        print(sorted_numbers) # [1, 2, 19, 35, 41, 67]
+        print(numbers) # [19, 2, 35, 1, 67, 41]
+        ```
+        - Modifying Sorting Behavior: You can customize the sorting behavior for an iterable using the optional reverse and key arguments. Here is an example of using the key argument to sort items in a tuple by length.
+        ```python
+        programming_languages = ('Rust', 'Java', 'Python', 'C++', 'Rust', 'Python')
+        sorted(programming_languages, key=len)
+
+        # Result
+        # ['C++', 'Rust', 'Java', 'Rust', 'Python', 'Python']
+        ```
+
+        - Passing a Function: In key=len, len is passed without parentheses so that sorted() receives the function itself. It calls len on each item and uses the returned lengths for sorting.
+            * You can create a new list of values sorted in descending order, using the reverse argument like this
+        ```python
+        programming_languages = ('Rust', 'Java', 'Python', 'C++', 'Rust', 'Python')
+
+        print(sorted(programming_languages, reverse=True))
+
+        # Result
+        # ['Rust', 'Rust', 'Python', 'Python', 'Java', 'C++']
+        ```
+    
+    3. Checking if an Element Exists in a iterable: The in keyword can be used to check if an element exists in the iterable.
+    ``` python
+    # List verification
+    programming_languages = ['Python', 'Java', 'C++', 'Rust']
+
+    'Rust' in programming_languages # True
+    'JavaScript' in programming_languages # False
+
+    # Tuple verification
+    programming_languages = ('Python', 'Java', 'C++', 'Rust')
+
+    'Rust' in programming_languages # True
+    'JavaScript' in programming_languages # False
+    ```
+
+    3. Unpacking Values from a List: Unpacking values from a list is a technique used to assign values from a list to new variables.
+        - In ordinary unpacking, if the number of variables on the left side of the assignment operator doesn't match the total number of items in the list, then you will receive a ValueError
+        - Collecting Remaining Items From a List: To collect any remaining elements from a list, you can use the asterisk (*) operator.
+        ``` python
+        developer = ['Alice', 34, 'Rust Developer']
+        name, age, job = developer # Will produce ValueError.
+
+        developer = ['Alice', 34, 'Rust Developer']
+        name, *rest = developer # Name = Alice, Rest = [34, 'Rust Developer']
+        ```
+    
+    4. Slicing iterables: Accessing a portion of an iterable. It is also possible to specify a step interval which determines how much to increment between the indices. Here is an example if you want to extract a list of just even numbers using slicing:
+    ```python
+    # List manipulation
+    numbers = [1, 2, 3, 4, 5, 6]
+    numbers[1::2] # [2, 4, 6]
+
+    # Tuple manipulation
+    desserts = ('cake', 'pie', 'cookies', 'ice cream')
+    desserts[1:3] # ('pie', 'cookies')
+    ```
+
+ # Lists
+ * The list data type is an ordered sequence of elements that can be composed of strings, numbers, or even other lists. Lists are mutable and use zero-based indexing.
+    - Elements can be accessed through positive and negative indexing (Negative indexing is used to access elements starting from the end of the list instead of the beginning at index 0).
+
+* Removing Elements from a List: Elements can be removed from a list using the del keyword
+``` python
+developer = ['Jane Doe', 23, 'Python Developer']
+del developer[1]
+print(developer) # ['Jane Doe', 'Python Developer']
+```
+
+## List-related built-in functions
+1. list(): Lists can also be created using the list() constructor. The list() constructor is used to convert an iterable into a list.
+```python
+developer = 'Jessica'
+
+print(list(developer)) 
+# Result: ['J', 'e', 's', 's', 'i', 'c', 'a']
+```
+2. len(): function to get the length of a list.
+
+## List methods
+1. append(): Used to add an item to the end of the list.
+    - It can also be used to add one list at the end of another.
+```python
+numbers = [1, 2, 3, 4, 5]
+even_numbers = [6, 8, 10]
+
+numbers.append(even_numbers)
+print(numbers) # [1, 2, 3, 4, 5, [6, 8, 10]]
+```
+
+2. extend(): Used to add multiple items to the end of a list.
+```python
+numbers = [1, 2, 3, 4, 5]
+even_numbers = [6, 8, 10]
+
+numbers.extend(even_numbers)
+print(numbers) # [1, 2, 3, 4, 5, 6, 8, 10]
+```
+
+3. insert(): Used to insert an item at a specific index in the list.
+```python
+numbers = [1, 2, 3, 4, 5]
+numbers.insert(2, 2.5)
+
+print(numbers) # [1, 2, 2.5, 3, 4, 5]
+```
+
+4. remove(): Used to remove an item from the list. 
+```python
+numbers = [1, 2, 3, 4, 5, 5, 5]
+numbers.remove(5)
+
+print(numbers) # [1, 2, 3, 4, 5, 5]
+```
+
+5. pop(): Used to remove an item at a specific index from the list and return it.
+    - If you don't specify an index for the pop method, then the last item is removed and returned.
+```python
+numbers = [1, 2, 3, 4, 5]
+numbers.pop(1) # The number 2 is returned
+
+numbers = [1, 2, 3, 4, 5]
+numbers.pop() # The number 5 is returned
+```
+
+6. clear(): Used to remove all items from the list.
+```python
+numbers = [1, 2, 3, 4, 5]
+numbers.clear()
+
+print(numbers) # []
+```
+7. sort(): The sort() method is used to sort the elements in place. Will modify the original list.
+```python
+numbers = [19, 2, 35, 1, 67, 41]
+numbers.sort()
+
+print(numbers) # [1, 2, 19, 35, 41, 67]
+```
+
+8. reverse(): Used to reverse the order of the elements in a list.
+```python
+numbers = [6, 5, 4, 3, 2, 1]
+numbers.reverse()
+
+print(numbers) # [1, 2, 3, 4, 5, 6]
+```
+
+## Shared Lists
+* Equality and Identity
+    - "==" compares values
+    - "is" checks whether two names refer to the same object
+    - Assigning a list to another name creates an alias, not a copy. Mutations through either name affect the shared list.
+```python
+items = ['milk']
+equal_items = ['milk']
+alias = items
+print(items == equal_items) # True
+print(items is equal_items) # False
+print(items is alias) # True
+
+alias.append('eggs')
+print(items) # ['milk', 'eggs']
+print(alias) # ['milk', 'eggs']
+print(equal_items) # ['milk']
+```
+
+* Mutation and Parameter Reassignment: Arguments are passed by assignment, so a parameter initially refers to the caller's object. Mutating that list affects the caller's list, even without a return statement. Reassigning the parameter changes only the local name.
+```python
+def update(items):
+    items.append('eggs')
+    items = ['bread']
+
+groceries = ['milk']
+update(groceries)
+print(groceries) # ['milk', 'eggs']
+```
+
+* Returning a new list: List concatenation with + creates a new outer list without copying nested objects. A function can return this list for the caller to use or assign. Other aliases still refer to the original list.
+```python
+def with_extra_item(items):
+    return items + ['eggs']
+
+groceries = ['milk']
+alias = groceries
+groceries = with_extra_item(groceries)
+print(groceries) # ['milk', 'eggs']
+print(alias) # ['milk']
+```
+
+* "+" vs. "+=": For built-in lists, items = items + [...] creates a new list and reassigns the name. items += [...] extends the existing list in place, so aliases see the change. Inside a function, the first operation only reassigns the local parameter, while the second mutates the caller's list.
+```python
+def add_with_plus(items):
+    items = items + ['eggs']
+
+def add_with_plus_equals(items):
+    items += ['eggs']
+
+groceries = ['milk']
+alias = groceries
+
+add_with_plus(groceries)
+print(groceries) # ['milk']
+print(alias) # ['milk']
+
+add_with_plus_equals(groceries)
+print(groceries) # ['milk', 'eggs']
+print(alias) # ['milk', 'eggs']
+```
+
+* Mutable Default Arguments: A default list is created once when the function is defined and reused by calls that omit the argument. Use None as the default and create a list inside the function when each such call needs a fresh list. Check items is None, since if not items would also replace an empty list supplied by the caller.
+```python
+def add_item(item, items=None):
+    if items is None:
+        items = []
+    items.append(item)
+    return items
+
+print(add_item('milk')) # ['milk']
+print(add_item('eggs')) # ['eggs']
+
+groceries = []
+add_item('milk', groceries)
+print(groceries) # ['milk']
+```
+
+* Repeating Nested Lists: [[]] * 3 creates a new outer list with three references to the same inner list. Mutating that inner list is visible through every position. Use [[], [], []] to create three separate inner lists.
+```python
+rows = [[]] * 3
+print(rows[0] is rows[1]) # True
+rows[0].append('hello')
+print(rows) # [['hello'], ['hello'], ['hello']]
+```
+
+# Tuples
+* A tuple is a Python data type used to create an ordered sequence of values. Tuples can contain a mixed set of data types.
+* Commas create tuples, so parentheses are optional in an assignment. A single-element tuple needs a trailing comma, and an empty tuple is written as ().
+```python
+coordinates = 10, 20
+single_value = (5,)
+empty_tuple = ()
+```
+
+* Simultaneous Assignment: Python evaluates the expressions on the right before assigning values to the variables on the left. You can create and unpack a tuple in one statement to swap values:
+```python
+first, second = 10, 20
+first, second = second, first
+print(first) # 20
+print(second) # 10
+```
+
+* Returning Tuples: return first, second returns one tuple containing both values. Parentheses are optional, and the returned tuple can be unpacked into variables.
+```python
+def get_coordinates():
+    first = 10
+    second = 20
+    return first, second
+
+x, y = get_coordinates()
+print(x) # 10
+print(y) # 20
+```
+
+* Comparing Tuples: Python compares tuples lexicographically, from left to right. The first unequal pair determines the result. If all corresponding elements are equal, the shorter tuple is smaller.
+```python
+print((1, 9) < (2, 0)) # True
+print((1, 3) < (1, 5)) # True
+print((1, 2) < (1, 2, 3)) # True
+print((1, 2) == (1, 2)) # True
+```
+
+* Concatenating Tuples: The + operator joins two tuples into a new tuple. To add a tuple as one nested element, wrap it in a one-element tuple with a trailing comma.
+```python
+releases = ((1, 0, 0), (1, 1, 0))
+new_version = (1, 2, 0)
+releases = releases + (new_version,)
+print(releases) # ((1, 0, 0), (1, 1, 0), (1, 2, 0))
+```
+
+## Tuple-related built-in functions
+1. tuple(): A tuple constructor. Within the constructor, you can pass in different iterables like strings, lists, and even other tuples.
+
+## Tuple methods
+1. count(): Used to determine how many times an item appears in a tuple. 
+    - If the specified item in the count() method is not present at all in the tuple, then the return value will be 0.
+    - If no arguments are passed to the count() method, then Python will raise a TypeError.
+
+# Loops 
+* Both for and while loops can be combined with an else clause, which is executed only when the loop was not terminated by a break.
+```python
+words = ['sky', 'apple', 'rhythm', 'fly', 'orange']
+
+for word in words:
+    for letter in word:
+        if letter.lower() in 'aeiou':
+            print(f"'{word}' contains the vowel '{letter}'")
+            break
+    else:
+        print(f"'{word}' has no vowels")
+```
+## Range and their use in loops
+1. range(): Used to generate a sequence of integers.
+    - Syntax: range(start, stop, step)
+    - Required arg: stop argument. An an integer (non-inclusive) that represents the end point for the sequence of numbers being generated.
+    - If you don't provide any arguments to the range() function, then you will get a TypeError.
+    - The range() function only accepts integers for arguments and not floats. Using floats will also result in a TypeError
+
+2. A range object is immutable, which means it cannot be changed after it is created.
+
+3. The range() function can also be used to create a list of integers by using it with the list constructor. The list constructor is used to convert an iterable into a list. Here is an example of generating a list of even integers between 2 and 10 inclusive.
+```python
+numbers = list(range(2, 11, 2))
+print(numbers) # [2, 4, 6, 8, 10]
+```
+
+## Enumerate and Zip functions
  1. Enumerate(): The enumerate() function returns an enumerate object that pairs each item in an iterable with a count. By default, the count starts at 0.
     - This removes the need for manually creating and updating a count variable.
     - The enumerate() function also accepts an optional start argument that specifies the starting value for the count. If this argument is omitted, then the count will begin at 0.
@@ -452,8 +809,336 @@ for name, dev_id in zip(developers, ids):
 # Name: Tom
 # ID: 4
 ```
+
+# List Comprehensions
+* Definition: List comprehension allows you to create a new list in a single line by combining a loop and an optional condition directly within square brackets. This makes the code shorter and often easier to read.
+
+* You can filter elements by placing an if condition at the end of the list comprehension.
+```python
+even_numbers = [num for num in range(21) if num % 2 == 0]
+print(even_numbers)
+```
+
+1. Creating Separate Inner Lists: A comprehension evaluates [] on each iteration, creating separate inner lists instead of repeating references to one list. The name _ conventionally signals that the loop variable is intentionally unused; it is still an ordinary variable name.
+```python
+rows = [[] for _ in range(3)]
+print(rows[0] is rows[1]) # False
+rows[0].append('hello')
+print(rows) # [['hello'], [], []]
+```
+
+2. Conditional Expressions in List Comprehensions: You can also use an if/else conditional expression before the for loop to transform elements rather than filter them out.
+```python
+numbers = [1, 2, 3, 4, 5]
+result = [(num, 'Even') if num % 2 == 0 else (num, 'Odd') for num in numbers]
+print(result) # [(1, 'Odd'), (2, 'Even'), (3, 'Odd'), (4, 'Even'), (5, 'Odd')]
+```
+
+3. Chained Conditional Expressions: Another conditional expression can follow else. If the first condition is falsy, Python evaluates the next conditional expression.
+```python
+numbers = [5, 50, 500]
+labels = [
+    'large' if num > 100
+    else 'medium' if num > 10
+    else 'small'
+    for num in numbers
+]
+print(labels) # ['small', 'medium', 'large']
+```
+
+# Iterable Functions
+1. filter(): filter(): Used to filter elements from an iterable based on a condition. It returns an iterator that contains only the elements that satisfy the condition.
+```python
+words = ['tree', 'sky', 'mountain', 'river', 'cloud', 'sun']
+
+def is_long_word(word):
+    return len(word) > 4
+
+long_words = list(filter(is_long_word, words))
+print(long_words) # ['mountain', 'river', 'cloud']
+```
+
+2. map(): Returns an iterator that applies a function to each item in an iterable and yields the results.
+```python
+celsius = [0, 10, 20, 30, 40]
+
+def to_fahrenheit(temp):
+    return (temp * 9/5) + 32
+
+fahrenheit = list(map(to_fahrenheit, celsius))
+print(fahrenheit) # [32.0, 50.0, 68.0, 86.0, 104.0]
+```
+
+* Function Arguments to filter() and map(): Pass the function itself without parentheses, as in filter(is_long_word, words) or map(to_fahrenheit, celsius). These functions call the supplied function on each item. Both return iterators, and list() collects their results.
+
+3. sum(): Used to get the sum from an iterable like a list or tuple.
+     - You can also pass in an optional start argument which sets the initial value for the summation. It can also be set as a keyword argument as seen in the third example below. 
+```python
+# Example 1
+numbers = [5, 10, 15, 20]
+total = sum(numbers)
+print(total) # Result: 50
+
+# Example 2
+numbers = [5, 10, 15, 20]
+total = sum(numbers, 10) # positional argument
+print(total) # 60
+
+# Example 3
+numbers = [5, 10, 15, 20]
+total = sum(numbers, start=10) # keyword argument
+print(total) # 60
+```
+
+# Lambda Functions
+1. Definition: A lambda function in Python is a concise way to create a function without a name (an anonymous function).
+    - Best practices for using lambda functions include not assigning them to a variable, keeping them simple and readable, and using them for short, one-off functions.
+
+2. Syntax: A lambda function starts with the lambda keyword, followed by its parameters separated by commas, a colon, and a single expression. The expression's result is returned automatically, without a return statement. For example, lambda a, b: a + b takes two arguments and returns their sum.
+
+3. Higher-Order Functions: A function that accepts another function as an argument is called a higher-order function. Examples include filter(), map(), and sorted().
+
+4. Lambda functions are often used as an argument to another function.
+    - map() with Multiple Iterables: You can pass more than one iterable to map(). It passes one item from each iterable to the supplied function on each call, so that function needs one parameter per iterable
+
+```python
+numbers = [1, 2, 3, 4, 5]
+
+even_numbers = list(filter(lambda x: x % 2 == 0, numbers))
+print(even_numbers)  # [2, 4]
+
+first = [1, 2, 3]
+second = [10, 20, 30]
+totals = list(map(lambda a, b: a + b, first, second))
+print(totals) # [11, 22, 33]
+```
+
 </details>
 
 <br>
+
+<details>
+<summary> Python DSA Cheatsheet </summary>
+A concise reference for Python Data Structures, Algorithms, time complexities, and core interview code templates.
+
+---
+
+## 1. Lists (Dynamic Arrays)
+* **Create & Initialize:** `arr = [0] * n` (1D) | `grid = [[0] * cols for _ in range(rows)]` (2D — *never* use `[[0] * cols] * rows`, which copies row references)
+* **Add / Remove (End):** `arr.append(x)` $O(1)$ | `arr.pop()` $O(1)$
+* **Add / Remove (Arbitrary):** `arr.insert(i, x)` $O(n)$ | `arr.pop(i)` $O(n)$
+* **Reverse & Sort:**
+  * In-place: `arr.reverse()` $O(n)$ | `arr.sort(key=lambda x: (x[0], -x[1]))` $O(n \log n)$
+  * New copy: `sorted(arr, reverse=True)` $O(n \log n)$
+* **Enumerate & Zip:**
+  * `for i, val in enumerate(arr):` (index + value)
+  * `for a, b in zip(arr1, arr2):` (iterate two lists together)
+
+---
+
+## 2. Hash Maps & Sets (`dict`, `set`, `collections`)
+* **Set Operations:** `s = set()` | `s.add(x)` | `s.remove(x)` (raises `KeyError` if missing) | `s.discard(x)` (safe remove) | `x in s` $O(1)$
+* **Set Math:** `s1 & s2` (intersection) | `s1 | s2` (union) | `s1 - s2` (difference)
+* **Dictionary Basics:** `d = {}` | `d.get(k, 0)` (safe lookup with default) | `del d[k]` $O(1)$
+* **Frequency Counting:**
+```python
+from collections import Counter
+
+counts = Counter(arr)          # {'a': 3, 'b': 1}
+counts.most_common(2)          # Top 2 elements as (item, count) tuples
+```
+* **Adjacency Lists / Grouping:**
+```python
+from collections import defaultdict
+
+graph = defaultdict(list)      # Automatically initializes missing keys as []
+graph[u].append(v)
+```
+
+---
+
+## 3. Stacks & Queues (`list`, `deque`)
+* **Stack (LIFO):** Use a standard `list`.
+  * `stack.append(x)` (push) $O(1)$ | `stack.pop()` (pop) $O(1)$ | `stack[-1]` (peek) $O(1)$
+* **Queue (FIFO):** Always use `collections.deque` (double-ended queue).
+```python
+from collections import deque
+
+q = deque([start])
+q.append(x)                    # Add right O(1)
+q.appendleft(x)                # Add left O(1)
+q.popleft()                    # Pop left O(1) — list.pop(0) is O(n)
+```
+
+---
+
+## 4. Heaps / Priority Queues (`heapq`)
+Python only has a **min-heap** built in. All operations mutate a standard list in place.
+
+```python
+import heapq
+
+heap = [3, 1, 4]
+heapq.heapify(heap)              # Convert list to min-heap in O(n)
+heapq.heappush(heap, 2)          # Push in O(log n)
+smallest = heapq.heappop(heap)   # Pop smallest in O(log n)
+peek = heap[0]                   # Peek smallest in O(1)
+
+# Max-Heap Workaround: negate values on push and pop
+max_heap = []
+heapq.heappush(max_heap, -val)
+largest = -heapq.heappop(max_heap)
+
+# Top K Elements Shortcut
+heapq.nlargest(k, arr)           # O(n log k)
+heapq.nsmallest(k, arr)          # O(n log k)
+```
+
+---
+
+## 5. Binary Search (`bisect`)
+Requires a **sorted** list. Runs in $O(\log n)$.
+
+```python
+import bisect
+
+arr = [1, 3, 3, 5, 7]
+bisect.bisect_left(arr, 3)       # Returns 1 (first index where 3 can be inserted)
+bisect.bisect_right(arr, 3)      # Returns 3 (index after the last 3)
+```
+
+---
+
+## 6. Strings & Math Helpers
+* **Fast String Building:** `"".join(char_list)` $O(n)$ (avoid `s += char` inside loops)
+* **ASCII Conversions:** `ord('a')` -> `97` | `chr(97)` -> `'a'` | `ord(c) - ord('a')` -> `0..25`
+* **Infinity & Bounds:** `float('inf')` and `float('-inf')` (or `math.inf`)
+* **Division & Modulo:** `a // b` (floor division) | `divmod(a, b)` -> `(a // b, a % b)`
+* **Recursion Limit (for deep DFS):**
+```python
+import sys
+sys.setrecursionlimit(10**6)
+```
+
+---
+
+## 7. Core Algorithm Templates
+
+### Binary Search (Standard & Condition-Based)
+```python
+def binary_search(nums, target):
+    left, right = 0, len(nums) - 1
+    while left <= right:
+        mid = left + (right - left) // 2
+        if nums[mid] == target:
+            return mid
+        elif nums[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
+    return -1
+```
+
+### Sliding Window (Variable Size)
+```python
+def sliding_window(nums):
+    left = 0
+    window_state = 0
+    best = 0
+
+    for right in range(len(nums)):
+        window_state += nums[right]
+
+        while window_state > TARGET_CONDITION:
+            window_state -= nums[left]
+            left += 1
+
+        best = max(best, right - left + 1)
+    return best
+```
+
+### Breadth-First Search (BFS — Graph / Shortest Path)
+```python
+from collections import deque
+
+def bfs(graph, start):
+    visited = {start}
+    queue = deque([start])
+    steps = 0
+
+    while queue:
+        for _ in range(len(queue)):
+            node = queue.popleft()
+            if node == TARGET:
+                return steps
+            for neighbor in graph[node]:
+                if neighbor not in visited:
+                    visited.add(neighbor)
+                    queue.append(neighbor)
+        steps += 1
+    return -1
+```
+
+### Depth-First Search (DFS — Recursive Grid / Graph)
+```python
+def dfs(grid, r, c, visited):
+    rows, cols = len(grid), len(grid[0])
+    if (
+        r < 0 or r >= rows or
+        c < 0 or c >= cols or
+        (r, c) in visited or
+        grid[r][c] == 0
+    ):
+        return
+
+    visited.add((r, c))
+    for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        dfs(grid, r + dr, c + dc, visited)
+```
+
+### Backtracking (Subsets / Combinations)
+```python
+def backtrack(nums):
+    res = []
+
+    def dfs(start, path):
+        res.append(path[:])
+        for i in range(start, len(nums)):
+            path.append(nums[i])
+            dfs(i + 1, path)
+            path.pop()
+
+    dfs(0, [])
+    return res
+```
+
+### Dynamic Programming (Top-Down Memoization)
+```python
+from functools import lru_cache
+
+def solve_dp(n):
+    @lru_cache(None)
+    def dp(i):
+        if i <= 1:
+            return i
+        return dp(i - 1) + dp(i - 2)
+
+    return dp(n)
+```
+
+---
+
+## 8. Quick Complexity Reference
+
+| Structure / Operation | Average Time | Worst Time |
+| :--- | :--- | :--- |
+| `list` append / pop end | $O(1)$ | $O(1)$ |
+| `list` insert / `pop(0)` / `x in list` | $O(n)$ | $O(n)$ |
+| `deque` append / `popleft` | $O(1)$ | $O(1)$ |
+| `set` / `dict` lookup, insert, delete | $O(1)$ | $O(n)$ |
+| `heapq` push / pop | $O(\log n)$ | $O(\log n)$ |
+| `sorted()` / `list.sort()` (Timsort) | $O(n \log n)$ | $O(n \log n)$ |
+</details>
+
 
 </details>
