@@ -1,3 +1,6 @@
+# Workshop details
+# This workshop is designed to reinforce concepts of working with lists in Python.
+
 def pin_extractor(poems):
     secret_codes = []
     for poem in poems:

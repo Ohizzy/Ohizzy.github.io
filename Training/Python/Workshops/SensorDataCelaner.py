@@ -1,3 +1,9 @@
+# Workshop details
+# This workshop is designed to reinforce concepts of working with lists and the following functions in Python:
+    # Lambda functions,
+    # filter(), map(), 
+    # list comprehensions.
+
 readings = [215, 243, -999, 280, 316, 339, -999, 262, 305]
 average_temperature = 28.0
 

@@ -1,10 +1,5 @@
-# Concepts used:
-# Tuples - Understanding tuples and their immutability
-# Tuple comparison - Comparing tuples using relational operators
-# Tuple unpacking - Unpacking tuples into individual variables
-# Tuple methods - Using built-in methods for tuples
-# Tuple slicing - Accessing elements of a tuple using slicing
-# Tuple sorting - Sorting tuples based on specific criteria
+# Workshop details
+# This workshop is designed to reinforce concepts of working with tuples in Python. Focusing on tuple comparison, unpacking, and sorting, this workshop will help you understand how to effectively use tuples in your Python programs.
 
 releases = (
     (1, 9, 0), (2, 0, 0), (1, 9, 1), (2, 1, 0),

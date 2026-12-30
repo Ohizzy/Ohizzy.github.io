@@ -1,3 +1,6 @@
+# Workshop details
+# This workshop is designed to reinforce concepts of working with loops in Python.
+
 def run_elevator(requests, start_floor):
     current_floor = start_floor
     floors_traveled = 0
