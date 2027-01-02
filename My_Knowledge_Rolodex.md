@@ -1073,7 +1073,122 @@ print(preferences) # {'theme': 'dark'}
 ```
 
 * Each call that omits settings, or passes None, creates a fresh dictionary. Passing an existing dictionary still lets the function mutate that object. Use settings is None here: if not settings would also match an empty dictionary passed as an argument and replace it with a new local dictionary.
+
+# Sets
+* Sets are mutable and unordered, which means that their elements are not stored in any specific order, so you cannot use indices or keys to access them. Sets can contain numbers, strings, and tuples of numbers and strings. They do not store duplicate values.
+    - A tuple containing a list cannot be a set element, even though the tuple itself is immutable. And they support mathematical set operations, including union, intersection, difference, and symmetric difference.
+
+* Creating a Set: To define a set, you just need to write its elements within curly braces and separate them with commas.
+    - Creating an empty set requires the use of the set() function.
+```python
+my_set = {1, 2, 3, 4, 5}
+
+set() # Set
+{}    # Dictionary
+```
+
+## Set Methods
+1. .add(): Adds elements to a set. Need to pass a new element as an argument.
+```python
+my_set.add(6)
+
+# In our example, the new set would be: {1, 2, 3, 4, 5, 6}
+
+# If you try to add an element that is already in the set, only one will be kept. In this case, we already have the number 5 in the set
+my_set.add(5)
+
+# So the set will not change: {1, 2, 3, 4, 5, 6}
+```
+
+2. .remove() or .discard(): Removes an element from the set. Both require an element to be passed as an argument.
+    - .remove() method will raise a KeyError if the element is not found, 
+    - .discard() method will not
+```python
+my_set.remove(4)
+my_set.discard(4)
+```
+
+3. .clear(): Removes all the elements from the set.
+```python
+my_set.clear()
+```
+
+### Comparing Sets
+Python sets also have powerful methods that perform common mathematical set operations.
+
+4. .issubset() and the .issuperset(): Check if a set is a subset or superset of another set, respectively.
+```python
+my_set = {1, 2, 3, 4, 5}
+your_set = {2, 3, 4, 6}
+
+print(your_set.issubset(my_set)) # False
+print(my_set.issuperset(your_set)) # False
+```
+
+5. .isdisjoint(): Checks if two sets are disjoint, which means they don't have any elements in common. 
+```python
+print(my_set.isdisjoint(your_set)) # False
+```
+
+## Using Set Operators
+1. The union operator "|": Returns a new set with all the elements from both sets.
+```python
+my_set | your_set # {1, 2, 3, 4, 5, 6}
+```
+
+2. The intersection operator "&": Returns a new set with only the elements that the sets have in common
+```python
+my_set & your_set # {2, 3, 4}
+```
+
+3. The difference operator "-": Returns a new set with the elements of the first set that are not in the other sets.
+```python
+my_set - your_set # {1, 5}
+```
+
+4. The symmetric difference operator "^": Returns a new set with the elements that are either in the first or the second set, but not both.
+```python
+my_set ^ your_set # {1, 5, 6}
+```
+
+* Each one of these operators also has its corresponding compound assignment operator if you add the equal sign next to it. These operators automatically assign the resulting set to the first set in the expression:
+```python
+|= &= -= ^=
+
+my_set -= your_set
+
+# After this, my_set will be updated to {1, 5}
+print(my_set) # {1, 5}
+```
+
+## Checking If an Element Is in a Set
+You can check if an element is in a set or not with the "in" operator.
+
 </details> <!--End of Python Dictionaries & Sets block-->
+
+<br>
+<details>
+<summary> Modules & Standard Library </summary>
+
+</details> <!--End of Python Modules & Standard Library block-->
+
+<br>
+
+<details>
+<summary> Error Handling </summary>
+</details> <!--End of Python Error Handling block-->
+
+<br>
+
+<details>
+<summary> Classes & Objects </summary>
+</details> <!--End of Python Classes & Objects block-->
+
+<br>
+
+<details>
+<summary> Object-Oriented Programming </summary>
+</details> <!--End of Python Object-Oriented Programming block-->
 
 <br>
 
